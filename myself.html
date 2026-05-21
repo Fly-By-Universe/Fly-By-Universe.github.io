@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>董子涵 | 个人主页</title>
+    <style>
+        :root {
+            --ink: #1a2a2e;
+            --muted: #5a6e72;
+            --card: rgba(255, 255, 255, 0.78);
+            --card-strong: rgba(255, 255, 255, 0.88);
+            --line: rgba(68, 108, 114, 0.14);
+            --shadow: 0 20px 50px rgba(20, 50, 55, 0.12);
+            --teal: #2f7e86;
+            --teal-deep: #235f67;
+            --ice: #7cb7c8;
+            --accent: #3a8f97;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            line-height: 1.75;
+            color: var(--ink);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: url('归途.jpg') center/cover no-repeat;
+            filter: saturate(0.35) brightness(0.88);
+            z-index: -2;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(220, 235, 240, 0.72) 0%,
+                rgba(240, 245, 242, 0.65) 40%,
+                rgba(245, 240, 230, 0.7) 100%
+            );
+            z-index: -1;
+        }
+
+        .page {
+            width: min(860px, calc(100% - 32px));
+            margin: 40px auto 60px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 48px 32px 40px;
+            border-radius: 32px;
+            background: var(--card);
+            border: 1px solid rgba(255,255,255,0.6);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(16px);
+        }
+
+        .avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255,255,255,0.8);
+            box-shadow: 0 8px 24px rgba(30,60,65,0.15);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(28px, 4.5vw, 42px);
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .hero .subtitle {
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        .signature {
+            margin-top: 20px;
+            font-style: italic;
+            color: var(--teal-deep);
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .contact-row a {
+            text-decoration: none;
+            color: var(--ink);
+            padding: 10px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: rgba(255,255,255,0.7);
+            font-size: 14px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .contact-row a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(35,95,103,0.12);
+        }
+
+        .section {
+            margin-top: 28px;
+            padding: 28px;
+            border-radius: 28px;
+            background: var(--card);
+            border: 1px solid rgba(255,255,255,0.55);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(14px);
+        }
+
+        .section h2 {
+            font-size: 24px;
+            margin-bottom: 18px;
+            line-height: 1.3;
+        }
+
+        .timeline {
+            display: grid;
+            gap: 14px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 16px 18px 16px 22px;
+            border-radius: 18px;
+            background: var(--card-strong);
+            border: 1px solid var(--line);
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            top: 16px;
+            left: 0;
+            width: 4px;
+            height: calc(100% - 32px);
+            border-radius: 999px;
+            background: linear-gradient(180deg, var(--ice), var(--teal));
+        }
+
+        .timeline-item .time {
+            display: inline-block;
+            color: var(--teal-deep);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .timeline-item .event {
+            font-size: 16px;
+            color: var(--ink);
+        }
+
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        .interest-card {
+            padding: 18px;
+            border-radius: 20px;
+            background: var(--card-strong);
+            border: 1px solid var(--line);
+        }
+
+        .interest-card h4 {
+            font-size: 16px;
+            margin-bottom: 6px;
+            color: var(--teal-deep);
+        }
+
+        .interest-card p {
+            font-size: 14px;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .work-card {
+            padding: 22px;
+            border-radius: 22px;
+            background: var(--card-strong);
+            border: 1px solid var(--line);
+            margin-bottom: 16px;
+            transition: transform 0.2s;
+        }
+
+        .work-card:last-child { margin-bottom: 0; }
+
+        .work-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .work-card .tag {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(47,126,134,0.1);
+            color: var(--teal-deep);
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .work-card h4 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .work-card p {
+            color: var(--muted);
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .work-card a {
+            color: var(--teal);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .work-card a:hover { text-decoration: underline; }
+
+        .about-stack {
+            display: grid;
+            gap: 14px;
+        }
+
+        .about-box {
+            padding: 18px 20px;
+            border-radius: 20px;
+            background: var(--card-strong);
+            border: 1px solid var(--line);
+        }
+
+        .about-box h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: var(--teal-deep);
+        }
+
+        .about-box p,
+        .about-box li {
+            font-size: 15px;
+            color: var(--ink);
+            line-height: 1.75;
+        }
+
+        .about-box p {
+            margin: 0;
+        }
+
+        .about-list {
+            margin: 0;
+            padding-left: 1.2em;
+        }
+
+        .about-list li {
+            margin-bottom: 4px;
+        }
+
+        .about-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .chip {
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(47,126,134,0.1);
+            border: 1px solid rgba(47,126,134,0.14);
+            color: var(--teal-deep);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .honors-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .honor-item {
+            padding: 14px 18px;
+            border-radius: 16px;
+            background: var(--card-strong);
+            border: 1px solid var(--line);
+            font-size: 15px;
+        }
+
+        .honor-item strong { color: var(--ink); }
+
+        .footer {
+            margin-top: 32px;
+            padding: 20px;
+            text-align: center;
+            border-radius: 20px;
+            background: var(--card);
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(14px);
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .footer .sign {
+            color: var(--teal-deep);
+            font-style: italic;
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .memory-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .memory-item {
+            display: block;
+            padding: 0;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            background: var(--card-strong);
+            aspect-ratio: 1;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .memory-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(30, 60, 65, 0.15);
+        }
+
+        .memory-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(15, 25, 28, 0.88);
+            backdrop-filter: blur(8px);
+        }
+
+        .lightbox[hidden] {
+            display: none;
+        }
+
+        .lightbox-img {
+            max-width: min(96vw, 1200px);
+            max-height: 92vh;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            font-size: 28px;
+            line-height: 1;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        @media (max-width: 640px) {
+            .page {
+                width: calc(100% - 16px);
+                margin: 16px auto 32px;
+            }
+            .hero, .section { padding: 20px; border-radius: 22px; }
+            .interests-grid { grid-template-columns: 1fr; }
+            .memory-gallery { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+
+        <section class="hero">
+            <img src="虎虎在看你.jpg" alt="董子涵" class="avatar">
+            <h1>董子涵 Zi-Han Dong</h1>
+            <p class="subtitle">
+                计算机科学 · 人工智能 · 地理 · 人文
+            </p>
+            <p class="signature">冬去春回，花又满山岗</p>
+            <div class="contact-row">
+                <a href="mailto:15931577367@163.com">邮箱：15931577367@163.com</a>
+                <a href="https://github.com/Fly-By-Universe" target="_blank">GitHub：Fly-By-Universe</a>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>关于我</h2>
+            <div class="about-stack">
+                <div class="about-box">
+                    <p>我是董子涵，一个普通人。</p>
+                </div>
+                <div class="about-box">
+                    <h4>我的经历</h4>
+                    <ul class="about-list">
+                        <li>2022.9 – 2023.12 西南石油大学 · 智能感知工程</li>
+                        <li>2024.3 – 2026.6 西南石油大学 · 计算机科学与技术</li>
+                        <li>2026.6 – 至今 中国科学技术大学 · 先进技术研究院 · 计算机技术</li>
+                    </ul>
+                </div>
+                <div class="about-box">
+                    <h4>研究方向</h4>
+                    <p>LLM Agent、半监督聚类</p>
+                </div>
+                <div class="about-box">
+                    <h4>目标</h4>
+                    <p>读个博士？</p>
+                </div>
+                <div class="about-box">
+                    <h4>喜欢的角色</h4>
+                    <p>
+                        Optimus Prime 、 Soundwave
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>人生里程碑</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="time">2022.9</span>
+                    <div class="event">考上西南石油大学</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">2024.3</span>
+                    <div class="event">开始真正学习计算机科学</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">2024.7</span>
+                    <div class="event">试试进组？——开启科研之路</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">2026.4.1</span>
+                    <div class="event">考上中国科学技术大学先进技术研究院！</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">2026.5.6</span>
+                    <div class="event">去丽江和大理玩了一圈</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">2026.5.16</span>
+                    <div class="event">论文被 SIGKDD 2026 接收！</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>我感兴趣的</h2>
+            <div class="interests-grid">
+                <div class="interest-card">
+                    <h4>地理</h4>
+                    <p>Google Earth 重度爱好者。城市规划、自然地理、架空世界，都可以找我聊</p>
+                </div>
+                <div class="interest-card">
+                    <h4>音乐</h4>
+                    <p>古风DJ、民谣、交响曲、轻音乐</p>
+                </div>
+                <div class="interest-card">
+                    <h4>长笛</h4>
+                    <p>业余六级，八九级的曲子也会吹一些</p>
+                </div>
+                <div class="interest-card">
+                    <h4>电影</h4>
+                    <p>科幻和动画</p>
+                </div>
+                <div class="interest-card">
+                    <h4>人工智能</h4>
+                    <p>Agent、LLM、聚类——我的老本行</p>
+                </div>
+                <div class="interest-card">
+                    <h4>旅游</h4>
+                    <p>喜欢拍风景照，走过的路都留下了画面</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>我的作品</h2>
+            <div class="work-card">
+                <span class="tag">LLM Agent</span>
+                <h4>长文本小说 Agent</h4>
+                <p>
+                    先把设定和大纲理清楚，再按场景一点点往后推，写完一段就让 AI 帮我检查有没有写崩。
+                    如果你也在写长篇中文小说，这套东西也许对你有用。
+                </p>
+                <a href="https://github.com/Fly-By-Universe/long-story-writwer.git" target="_blank">GitHub 仓库 →</a>
+            </div>
+            <div class="work-card">
+                <span class="tag">SIGKDD 2026</span>
+                <h4>EvoStar: Structure-Guided Semi-Supervised Clustering via Evolving Star Network</h4>
+                <p>
+                    一个 SOTA 半监督聚类算法——我敢说它是最快最高效的半监督聚类算法之一。我的代表作！
+                </p>
+                <a href="https://github.com/Fly-By-Universe/EvoStar_SIGKDD2026.git" target="_blank">GitHub 仓库 →</a>
+                <span style="display:block; margin-top:6px; font-size:13px; color:var(--muted);">论文：还没出来，别急</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>竞赛与荣誉（这些都不重要！）</h2>
+            <div class="honors-list">
+                <div class="honor-item"><strong>全国大学生数学竞赛</strong> 省一等奖 × 2（第16、17届）</div>
+                <div class="honor-item"><strong>蓝桥杯</strong> 四川赛区 Python B组三等奖</div>
+                <div class="honor-item"><strong>全国大学生数学建模竞赛</strong> 省二等奖（编程手）</div>
+                <div class="honor-item"><strong>全国大学生工程训练能力竞赛</strong> 省二等奖</div>
+                <div class="honor-item"><strong>大学生创新创业竞赛</strong> 省银奖</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>技能</h2>
+            <div class="chips">
+                <span class="chip">Python</span>
+                <span class="chip">Java</span>
+                <span class="chip">C</span>
+                <span class="chip">算法建模</span>
+                <span class="chip">数据挖掘</span>
+                <span class="chip">LLM Workflow</span>
+                <span class="chip">多Agent架构</span>
+                <span class="chip">LaTeX</span>
+                <span class="chip">实验设计</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>一些纪念</h2>
+            <div class="memory-gallery">
+                <button type="button" class="memory-item" data-src="丰收麦田.jpg" aria-label="查看完整图片：丰收麦田">
+                    <img src="丰收麦田.jpg" alt="丰收麦田" loading="lazy">
+                </button>
+                <button type="button" class="memory-item" data-src="天地之间.jpg" aria-label="查看完整图片：天地之间">
+                    <img src="天地之间.jpg" alt="天地之间" loading="lazy">
+                </button>
+                <button type="button" class="memory-item" data-src="山水都江.jpg" aria-label="查看完整图片：山水都江">
+                    <img src="山水都江.jpg" alt="山水都江" loading="lazy">
+                </button>
+                <button type="button" class="memory-item" data-src="洱海.jpg" aria-label="查看完整图片：洱海">
+                    <img src="洱海.jpg" alt="洱海" loading="lazy">
+                </button>
+                <button type="button" class="memory-item" data-src="玉龙在望.jpg" aria-label="查看完整图片：玉龙在望">
+                    <img src="玉龙在望.jpg" alt="玉龙在望" loading="lazy">
+                </button>
+                <button type="button" class="memory-item" data-src="肃.jpg" aria-label="查看完整图片：肃">
+                    <img src="肃.jpg" alt="肃" loading="lazy">
+                </button>
+                <button type="button" class="memory-item" data-src="苍山洱海.jpg" aria-label="查看完整图片：苍山洱海">
+                    <img src="苍山洱海.jpg" alt="苍山洱海" loading="lazy">
+                </button>
+                <button type="button" class="memory-item" data-src="雪与隐山.jpg" aria-label="查看完整图片：雪与隐山">
+                    <img src="雪与隐山.jpg" alt="雪与隐山" loading="lazy">
+                </button>
+                <button type="button" class="memory-item" data-src="归途.jpg" aria-label="查看完整图片：归途">
+                    <img src="归途.jpg" alt="归途" loading="lazy">
+                </button>
+            </div>
+        </section>
+
+        <div id="lightbox" class="lightbox" hidden>
+            <button type="button" class="lightbox-close" aria-label="关闭">×</button>
+            <img class="lightbox-img" src="" alt="">
+        </div>
+
+        <div class="footer">
+            <div class="sign">冬去春回，花又满山岗</div>
+            © 董子涵
+        </div>
+
+    </div>
+
+    <script>
+        (function () {
+            var lightbox = document.getElementById('lightbox');
+            var lightboxImg = lightbox.querySelector('.lightbox-img');
+            var closeBtn = lightbox.querySelector('.lightbox-close');
+
+            function openLightbox(src, alt) {
+                lightboxImg.src = src;
+                lightboxImg.alt = alt || '';
+                lightbox.hidden = false;
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeLightbox() {
+                lightbox.hidden = true;
+                lightboxImg.src = '';
+                document.body.style.overflow = '';
+            }
+
+            document.querySelectorAll('.memory-item').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var img = btn.querySelector('img');
+                    openLightbox(btn.dataset.src, img ? img.alt : '');
+                });
+            });
+
+            closeBtn.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', function (e) {
+                if (e.target === lightbox) closeLightbox();
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && !lightbox.hidden) closeLightbox();
+            });
+        })();
+    </script>
+</body>
+</html>
